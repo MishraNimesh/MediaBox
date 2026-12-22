@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.language_models.chat_models import BaseChatModel
 
-from lang import get_gemini_model
+from cloud_llm import get_gemini_model, get_openrouter_model
 from local import get_local_model
 
 load_dotenv()
@@ -15,9 +15,11 @@ def get_llm(provider: str | None = None) -> BaseChatModel:
         return get_local_model()
     if selected == "gemini":
         return get_gemini_model()
+    if selected == "openrouter":
+        return get_openrouter_model()
 
     raise ValueError(
-        f"Unsupported LLM_PROVIDER: '{selected}'. Use 'local' or 'gemini'."
+        f"Unsupported LLM_PROVIDER: '{selected}'. Use 'local', 'gemini', or 'openrouter'."
     )
 
 
