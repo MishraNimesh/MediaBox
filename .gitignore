@@ -26,3 +26,6 @@ Thumbs.db
 # Stray Node artifacts
 node_modules/
 
+
+# Local documents
+data/
